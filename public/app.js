@@ -915,3 +915,50 @@ document.getElementById("createListForm")
       button.disabled = false;
     }
   });
+
+
+/* ---------- DARK / LIGHT MODE ---------- */
+
+function setTheme(theme) {
+  const dark = theme === "dark";
+
+  document.body.classList.toggle("dark", dark);
+
+  document.getElementById("themeToggle").textContent =
+    dark ? "Light Mode" : "Dark Mode";
+
+  localStorage.setItem("musicTheme", theme);
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  // Restore the user's previous theme
+  const savedTheme = localStorage.getItem("musicTheme");
+  setTheme(savedTheme === "dark" ? "dark" : "light");
+
+  // Switch themes
+  document.getElementById("themeToggle")
+    .addEventListener("click", () => {
+      const isDark = document.body.classList.contains("dark");
+      setTheme(isDark ? "light" : "dark");
+    });
+
+  // Highlight the selected navigation button
+  const navButtons = document.querySelectorAll("nav button[data-page]");
+
+  function selectNav(pageId) {
+    navButtons.forEach(button => {
+      button.classList.toggle(
+        "active",
+        button.dataset.page === pageId
+      );
+    });
+  }
+
+  navButtons.forEach(button => {
+    button.addEventListener("click", () => {
+      selectNav(button.dataset.page);
+    });
+  });
+
+  selectNav("browse");
+});

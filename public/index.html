@@ -9,17 +9,35 @@
   <script src="app.js" defer></script>
 </head>
 <body>
-  <header>
-    <h1>Music Database</h1>
-    <p>CS 4750 Final Project</p>
+  
+<header>
+  <div class="header-top">
+    <div>
+      <h1>Music Database</h1>
+      <p>Discover, review, and organize your favorite music.</p>
+    </div>
 
-    <nav>
-      <button onclick="showPage('browse')">Browse Music</button>
-      <button onclick="showPage('reviews')">My Reviews</button>
-      <button onclick="showPage('lists')">My Lists</button>
-      <button onclick="showPage('account')">Account</button>
-    </nav>
-  </header>
+    <button id="themeToggle" type="button">
+      Dark Mode
+    </button>
+  </div>
+
+  <nav>
+    <button data-page="browse" onclick="showPage('browse')">
+      Browse Music
+    </button>
+    <button data-page="reviews" onclick="showPage('reviews')">
+      My Reviews
+    </button>
+    <button data-page="lists" onclick="showPage('lists')">
+      My Lists
+    </button>
+    <button data-page="account" onclick="showPage('account')">
+      Account
+    </button>
+  </nav>
+</header>
+
 
   <main>
     <p id="message" role="status"></p>

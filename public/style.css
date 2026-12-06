@@ -1,74 +1,472 @@
 
-body {
-  font-family: Arial, sans-serif;
-  max-width: 950px;
-  margin: 30px auto;
-  padding: 0 20px;
-  color: #222;
-  background-color: #f8f9fa;
+/* CS 4750 Music Database - Frontend Styling */
+
+/* ---------- COLORS / THEMES ---------- */
+
+:root {
+  --bg: #f6f7fc;
+  --surface: #ffffff;
+  --surface-2: #f1f3fa;
+  --text: #192139;
+  --muted: #69748b;
+  --border: #e2e6ef;
+  --primary: #6654d9;
+  --primary-hover: #5342c2;
+  --primary-light: #efedff;
+  --shadow: 0 8px 25px rgba(25, 33, 57, 0.05);
+  --input: #ffffff;
 }
 
-header {
-  border-bottom: 2px solid #ddd;
-  padding-bottom: 15px;
-  margin-bottom: 25px;
+body.dark {
+  --bg: #101421;
+  --surface: #1b2030;
+  --surface-2: #252b3e;
+  --text: #f1f3fa;
+  --muted: #a4aec3;
+  --border: #333b50;
+  --primary: #9787ff;
+  --primary-hover: #b0a4ff;
+  --primary-light: #302c4c;
+  --shadow: 0 8px 25px rgba(0, 0, 0, 0.16);
+  --input: #252b3e;
+}
+
+/* ---------- GENERAL ---------- */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 32px 24px 60px;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont,
+               "Segoe UI", Arial, sans-serif;
+  line-height: 1.55;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+main, header {
+  width: 100%;
+  max-width: 1100px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+h1, h2, h3, h4 {
+  line-height: 1.25;
+  letter-spacing: -0.025em;
 }
 
 h1 {
-  margin-bottom: 5px;
+  font-size: 32px;
+  margin: 0 0 6px;
 }
 
-nav {
-  margin-top: 20px;
+h2 {
+  font-size: 25px;
+  margin: 0 0 22px;
 }
 
-button {
-  padding: 8px 12px;
-  margin: 4px 4px 4px 0;
-  border: 1px solid #aaa;
-  border-radius: 4px;
-  background-color: #e9ecef;
-  cursor: pointer;
+h3 {
+  font-size: 17px;
 }
 
-button:hover {
-  background-color: #d5d9dd;
-}
-
-input, select, textarea {
-  padding: 8px;
-  margin: 5px 5px 5px 0;
-  border: 1px solid #aaa;
-  border-radius: 4px;
-}
-
-input {
-  max-width: 100%;
-}
-
-section {
-  background: white;
-  padding: 20px;
-  border: 1px solid #ddd;
-  border-radius: 5px;
-  margin-bottom: 20px;
-}
-
-form {
-  margin-bottom: 20px;
+p {
+  line-height: 1.6;
 }
 
 [hidden] {
   display: none !important;
 }
 
-#message {
-  color: #b00020;
+/* ---------- HEADER ---------- */
+
+header {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+  padding: 26px 30px 22px;
+  margin-bottom: 26px;
 }
 
-#musicResults > div,
+header > p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.header-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+/* ---------- NAVIGATION ---------- */
+
+nav {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 25px;
+  padding-top: 19px;
+  border-top: 1px solid var(--border);
+}
+
+nav button {
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--muted);
+  font-weight: 600;
+  padding: 10px 16px;
+  box-shadow: none;
+}
+
+nav button:hover {
+  color: var(--primary);
+  background: var(--primary-light);
+}
+
+nav button.active {
+  color: var(--primary);
+  background: var(--primary-light);
+  border-color: var(--primary-light);
+}
+
+/* ---------- BUTTONS ---------- */
+
+button {
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 10px 15px;
+  cursor: pointer;
+  background: var(--surface-2);
+  color: var(--text);
+  transition: background 0.15s, transform 0.15s;
+}
+
+button:hover {
+  background: var(--border);
+}
+
+button:active {
+  transform: translateY(1px);
+}
+
+button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+button[type="submit"] {
+  background: var(--primary);
+  color: #fff;
+  border-color: var(--primary);
+}
+
+button[type="submit"]:hover {
+  background: var(--primary-hover);
+}
+
+body.dark button[type="submit"] {
+  color: #111421;
+}
+
+#themeToggle {
+  white-space: nowrap;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+}
+
+#themeToggle:hover {
+  background: var(--primary-light);
+  color: var(--primary);
+}
+
+/* ---------- MAIN SECTIONS ---------- */
+
+.page {
+  padding: 32px;
+  border-radius: 18px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  min-height: 270px;
+}
+
+#message {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+#message:not(:empty) {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 13px 16px;
+  margin-bottom: 20px;
+}
+
+/* ---------- FORMS ---------- */
+
+form {
+  margin-bottom: 20px;
+}
+
+input, select, textarea {
+  font: inherit;
+  font-size: 14px;
+  padding: 11px 13px;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  background: var(--input);
+  color: var(--text);
+  outline: none;
+  max-width: 100%;
+}
+
+input:focus, select:focus, textarea:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px var(--primary-light);
+}
+
+input::placeholder, textarea::placeholder {
+  color: var(--muted);
+  opacity: 0.85;
+}
+
+textarea {
+  resize: vertical;
+  min-height: 85px;
+  width: 100%;
+}
+
+#searchForm {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 18px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  margin-bottom: 24px;
+}
+
+#searchInput {
+  flex: 1 1 220px;
+}
+
+#searchForm select {
+  flex: 0 1 160px;
+}
+
+/* ---------- MUSIC BROWSING ---------- */
+
+#musicResults {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 15px;
+}
+
+#musicResults > p {
+  grid-column: 1 / -1;
+  color: var(--muted);
+  margin: 0 0 5px;
+  font-size: 14px;
+}
+
+#musicResults > div {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  padding: 20px;
+  border-radius: 13px;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  transition: transform 0.15s, border-color 0.15s;
+}
+
+#musicResults > div:hover {
+  border-color: var(--primary);
+  transform: translateY(-2px);
+}
+
+#musicResults > div h3 {
+  margin: 0 0 10px;
+  overflow-wrap: anywhere;
+}
+
+#musicResults > div p {
+  flex: 1;
+  margin: 0 0 17px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+#musicResults > div button {
+  align-self: flex-start;
+}
+
+#musicResults > button {
+  justify-self: start;
+  margin-top: 8px;
+}
+
+/* ---------- MUSIC DETAILS ---------- */
+
+#musicDetails:not(:empty) {
+  margin-top: 30px;
+  padding: 26px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface-2);
+}
+
+#musicDetails h2 {
+  color: var(--primary);
+}
+
+#musicDetails hr {
+  border: 0;
+  border-top: 1px solid var(--border);
+  margin: 24px 0;
+}
+
+#musicDetails hr:first-child {
+  display: none;
+}
+
+/* ---------- REVIEWS & LISTS ---------- */
+
+.review-item,
+.list-item,
 #myReviews > div,
 #myLists > div {
-  border-bottom: 1px solid #ddd;
-  padding: 12px 0;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  border-radius: 12px;
+  padding: 20px;
+  margin: 15px 0;
+}
+
+.review-item h3,
+.list-item h3 {
+  margin-top: 0;
+}
+
+.review-item textarea {
+  display: block;
+  margin: 12px 0;
+}
+
+.review-item select {
+  margin-left: 8px;
+}
+
+.review-item button,
+.list-item button {
+  margin-right: 8px;
+  margin-top: 7px;
+}
+
+#listDetails {
+  margin-top: 25px;
+}
+
+#listDetails hr {
+  border: 0;
+  border-top: 1px solid var(--border);
+}
+
+/* ---------- ACCOUNT ---------- */
+
+#loggedOut,
+#loggedIn {
+  max-width: 850px;
+}
+
+#loginForm,
+#registerForm,
+#profileForm {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+#loginForm input,
+#registerForm input,
+#profileForm input {
+  flex: 1 1 190px;
+}
+
+#loggedOut h3,
+#loggedIn h3 {
+  margin-top: 25px;
+  margin-bottom: 15px;
+}
+
+#currentUser {
+  color: var(--primary);
+}
+
+/* ---------- RESPONSIVE ---------- */
+
+@media (max-width: 850px) {
+  #musicResults {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  body {
+    padding: 15px 12px 35px;
+  }
+
+  header, .page {
+    padding: 20px;
+    border-radius: 13px;
+  }
+
+  h1 {
+    font-size: 26px;
+  }
+
+  h2 {
+    font-size: 21px;
+  }
+
+  nav {
+    gap: 5px;
+  }
+
+  nav button {
+    padding: 9px 11px;
+    font-size: 12px;
+  }
+
+  #musicResults {
+    grid-template-columns: 1fr;
+  }
+
+  #searchForm {
+    padding: 12px;
+  }
+
+  #searchInput,
+  #searchForm select,
+  #searchForm button {
+    width: 100%;
+    flex: 1 1 100%;
+  }
+
+  .header-top {
+    flex-wrap: wrap;
+  }
 }
