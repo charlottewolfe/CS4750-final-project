@@ -208,14 +208,13 @@ async function loadMusicDetails(releaseId) {
       )
     );
 
-    if (music.release_date) {
-      container.appendChild(
-        createText(
-          "p",
-          `Release date: ${String(music.release_date).slice(0, 10)}`
-        )
-      );
-    }
+    if (music.release_year != null) {
+        container.appendChild(
+
+            createText(
+                "p", `Release year: ${music.release_year}`)
+  );
+}
 
     // Show songs on an album
     if (music.tracks && music.tracks.length > 0) {
