@@ -11,6 +11,7 @@ if (!process.env.SESSION_SECRET) {
 
 const app = express();
 app.disable('x-powered-by');
+app.set('trust proxy', 1); // behind Cloud Run's proxy, so secure cookies and client IPs work
 app.use(express.json({ limit: '100kb' }));
 
 // Basic security headers

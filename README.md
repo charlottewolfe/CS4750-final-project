@@ -32,7 +32,7 @@ All requests and responses are JSON. Errors look like `{ "error": "message" }` w
 | GET `/api/artists` | anyone | query: q, type (band or individual), genre_id, sort (name, start_date, region), order, limit, offset |
 | GET `/api/artists/:id` | anyone | artist plus their releases |
 | POST, PUT, DELETE `/api/artists[/:id]` | admin | body: name, type, start_date?, end_date?, gender?, region?, genre_id |
-| GET `/api/releases` | anyone | query: q (title or artist), kind (album or song), genre_id, artist_id, min_rating, sort (name, release_date, avg_rating, review_count), order, limit, offset. Returns `{ total, rows }` |
+| GET `/api/releases` | anyone | query: q (title or artist), kind (album or song), genre_id, artist_id, min_rating, sort (name, release_date, release_year, avg_rating, review_count), order, limit, offset. Returns `{ total, rows }`. Each row has `release_year` (show this, many dates are year-only with January 1 as a placeholder) |
 | GET `/api/releases/:id` | anyone | details, artists, tracks (album) or albums (song), average rating |
 | POST, PUT, DELETE `/api/releases[/:id]` | admin | body: kind, name, country?, release_date?, genre_id, artist_ids[], plus album_type (album) or length_time and album_ids[] (song) |
 | GET `/api/releases/:id/reviews` | anyone | query: sort (date, rating), order, limit, offset |

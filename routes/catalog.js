@@ -35,7 +35,7 @@ router.get('/artists/:id', wrap(async (req, res) => {
     `SELECT a.*, g.name AS genre FROM \`Artist\` a JOIN \`Genre\` g ON g.genre_ID = a.genre_ID WHERE a.artist_ID = ?`, [id]);
   if (!artist) throw new HttpError(404, 'Artist not found.');
   const [releases] = await pool.execute(
-    `SELECT r.release_ID, r.name, r.release_date,
+    `SELECT r.release_ID, r.name, r.release_date, YEAR(r.release_date) AS release_year,
             CASE WHEN al.release_ID IS NOT NULL THEN 'album' ELSE 'song' END AS kind
        FROM \`Makes\` m JOIN \`Release\` r ON r.release_ID = m.release_ID
        LEFT JOIN \`Album\` al ON al.release_ID = r.release_ID
@@ -77,7 +77,7 @@ router.delete('/artists/:id', requireAdmin, wrap(async (req, res) => {
 }));
 
 /* ---------- Releases (albums and songs) ---------- */
-const REL_SORT = { name: 'r.name', release_date: 'r.release_date', avg_rating: 'avg_rating', review_count: 'review_count' };
+const REL_SORT = { name: 'r.name', release_date: 'r.release_date', release_year: 'r.release_date', avg_rating: 'avg_rating', review_count: 'review_count' };
 
 router.get('/releases', wrap(async (req, res) => {
   const { limit, offset } = pageParams(req.query);
@@ -101,7 +101,7 @@ router.get('/releases', wrap(async (req, res) => {
   const w = where.length ? 'WHERE ' + where.join(' AND ') : '';
   const [[{ total }]] = await pool.execute(`SELECT COUNT(*) AS total ${from} ${w}`, args);
   const [rows] = await pool.query(
-    `SELECT r.release_ID, r.name, r.release_date, r.country, g.name AS genre,
+    `SELECT r.release_ID, r.name, r.release_date, YEAR(r.release_date) AS release_year, r.country, g.name AS genre,
             CASE WHEN al.release_ID IS NOT NULL THEN 'album' ELSE 'song' END AS kind,
             (SELECT GROUP_CONCAT(ar.name ORDER BY ar.name SEPARATOR ', ') FROM \`Makes\` m
                JOIN \`Artist\` ar ON ar.artist_ID = m.artist_ID WHERE m.release_ID = r.release_ID) AS artists,
@@ -114,7 +114,7 @@ router.get('/releases', wrap(async (req, res) => {
 router.get('/releases/:id', wrap(async (req, res) => {
   const id = toInt(req.params.id);
   const [[rel]] = await pool.execute(
-    `SELECT r.*, g.name AS genre, al.album_type, s.length_time,
+    `SELECT r.*, YEAR(r.release_date) AS release_year, g.name AS genre, al.album_type, s.length_time,
             CASE WHEN al.release_ID IS NOT NULL THEN 'album' ELSE 'song' END AS kind,
             (SELECT ROUND(AVG(rv.rating), 2) FROM \`Review\` rv WHERE rv.release_ID = r.release_ID) AS avg_rating,
             (SELECT COUNT(*) FROM \`Review\` rv WHERE rv.release_ID = r.release_ID) AS review_count
