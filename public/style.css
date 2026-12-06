@@ -1,0 +1,74 @@
+
+body {
+  font-family: Arial, sans-serif;
+  max-width: 950px;
+  margin: 30px auto;
+  padding: 0 20px;
+  color: #222;
+  background-color: #f8f9fa;
+}
+
+header {
+  border-bottom: 2px solid #ddd;
+  padding-bottom: 15px;
+  margin-bottom: 25px;
+}
+
+h1 {
+  margin-bottom: 5px;
+}
+
+nav {
+  margin-top: 20px;
+}
+
+button {
+  padding: 8px 12px;
+  margin: 4px 4px 4px 0;
+  border: 1px solid #aaa;
+  border-radius: 4px;
+  background-color: #e9ecef;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #d5d9dd;
+}
+
+input, select, textarea {
+  padding: 8px;
+  margin: 5px 5px 5px 0;
+  border: 1px solid #aaa;
+  border-radius: 4px;
+}
+
+input {
+  max-width: 100%;
+}
+
+section {
+  background: white;
+  padding: 20px;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  margin-bottom: 20px;
+}
+
+form {
+  margin-bottom: 20px;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+#message {
+  color: #b00020;
+}
+
+#musicResults > div,
+#myReviews > div,
+#myLists > div {
+  border-bottom: 1px solid #ddd;
+  padding: 12px 0;
+}

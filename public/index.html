@@ -1,0 +1,112 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Music Database</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header>
+    <h1>Music Database</h1>
+    <p>CS 4750 Final Project</p>
+
+    <nav>
+      <button onclick="showPage('browse')">Browse Music</button>
+      <button onclick="showPage('reviews')">My Reviews</button>
+      <button onclick="showPage('lists')">My Lists</button>
+      <button onclick="showPage('account')">Account</button>
+    </nav>
+  </header>
+
+  <main>
+    <p id="message" role="status"></p>
+
+    <!-- BROWSE -->
+    <section id="browse" class="page">
+      <h2>Browse Music</h2>
+
+      <form id="searchForm">
+        <input id="searchInput" placeholder="Search albums or songs">
+        <select id="kindFilter">
+          <option value="">All</option>
+          <option value="album">Albums</option>
+          <option value="song">Songs</option>
+        </select>
+        <select id="sortFilter">
+          <option value="name">Name</option>
+          <option value="release_date">Release Date</option>
+          <option value="avg_rating">Average Rating</option>
+        </select>
+        <button type="submit">Search</button>
+      </form>
+
+      <div id="musicResults"></div>
+      <div id="musicDetails"></div>
+    </section>
+
+    <!-- REVIEWS -->
+    <section id="reviews" class="page" hidden>
+      <h2>My Reviews</h2>
+      <p>Add reviews by selecting a song or album from Browse Music.</p>
+      <div id="myReviews"></div>
+    </section>
+
+    <!-- LISTS -->
+    <section id="lists" class="page" hidden>
+      <h2>My Lists</h2>
+
+      <form id="createListForm">
+        <input id="listName" placeholder="New list name" required>
+        <button type="submit">Create List</button>
+      </form>
+
+      <div id="myLists"></div>
+      <div id="listDetails"></div>
+    </section>
+
+    <!-- ACCOUNT -->
+    <section id="account" class="page" hidden>
+      <h2>Account</h2>
+
+      <div id="loggedOut">
+        <h3>Login</h3>
+        <form id="loginForm">
+          <input name="username" placeholder="Username" required>
+          <input name="password" type="password" placeholder="Password" required>
+          <button type="submit">Login</button>
+        </form>
+
+        <h3>Register</h3>
+        <form id="registerForm">
+          <input name="first_name" placeholder="First name" required>
+          <input name="last_name" placeholder="Last name" required>
+          <input name="username" placeholder="Username" required>
+          <input name="email" type="email" placeholder="Email" required>
+          <input name="password" type="password" minlength="8"
+                 placeholder="Password (8+ characters)" required>
+          <button type="submit">Register</button>
+        </form>
+      </div>
+
+      <div id="loggedIn" hidden>
+        <p>Logged in as <strong id="currentUser"></strong></p>
+
+        <h3>Edit Profile</h3>
+        <form id="profileForm">
+          <input name="first_name" placeholder="First name" required>
+          <input name="last_name" placeholder="Last name" required>
+          <input name="email" type="email" placeholder="Email" required>
+          <input name="phone_number" placeholder="Phone (optional)">
+          <button type="submit">Save Changes</button>
+        </form>
+
+        <button id="logoutButton">Logout</button>
+        <button id="exportButton">Export My Reviews (CSV)</button>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
