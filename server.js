@@ -12,6 +12,7 @@ if (!process.env.SESSION_SECRET) {
 const app = express();
 app.disable('x-powered-by');
 app.set('trust proxy', 1); // behind Cloud Run's proxy, so secure cookies and client IPs work
+app.use((req, res, next) => { res.setHeader('X-Content-Type-Options', 'nosniff'); res.setHeader('X-Frame-Options', 'DENY'); res.setHeader('Referrer-Policy', 'same-origin'); next(); });
 app.use(express.json({ limit: '100kb' }));
 
 // Basic security headers
@@ -61,6 +62,7 @@ app.use(express.static(path.join(__dirname, 'public')));
 
 app.use((err, req, res, next) => {
   if (err instanceof HttpError) return res.status(err.status).json({ error: err.message });
+  if (err && err.type === 'entity.too.large') return res.status(413).json({ error: 'Request is too large.' });
   if (err && err.type === 'entity.parse.failed') return res.status(400).json({ error: 'Invalid JSON.' });
   if (err && err.code === 'ER_DUP_ENTRY') return res.status(409).json({ error: 'That already exists.' });
   if (err && (err.code === 'ER_NO_REFERENCED_ROW_2' || err.code === 'ER_ROW_IS_REFERENCED_2'))

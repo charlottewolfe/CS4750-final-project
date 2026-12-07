@@ -1,5 +1,5 @@
 // Run with the server running:  PORT=3055 node scripts/smoke-test.js
-const base = `http://localhost:${process.env.PORT || 3000}/api`;
+const base = (process.env.BASE_URL || `http://localhost:${process.env.PORT || 3000}`).replace(/\/$/, "") + "/api";
 let fails = 0;
 const check = (name, ok, extra = '') => { console.log(`${ok ? 'PASS' : 'FAIL'}  ${name} ${ok ? '' : extra}`); if (!ok) fails++; };
 
